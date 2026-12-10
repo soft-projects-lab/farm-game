@@ -43,7 +43,7 @@ export const cardStyleSx = (theme: Theme) => ({
 })
 
 export const cardStyleSelectedSx = {
-  backgroundColor: lighten(colors.cardBackground, 0.4),
+  backgroundColor: lighten(colors.cardBackground, 0.15),
 } as const
 
 // Replaces the `center-tabs` mixin.
@@ -61,7 +61,7 @@ export const centerTabsSx = {
     // The tabs above this panel already draw the shared top edge.
     borderTopWidth: 0,
     borderImageWidth: `0 ${px(1)} ${px(1)}`,
-    backgroundColor: 'rgba(255, 255, 255, 0.5)',
+    backgroundColor: colors.twilight.stripe,
     padding: '0.5em 0.5em 0.5em',
     '& .card-list > li:last-child': {
       marginBottom: 0,
