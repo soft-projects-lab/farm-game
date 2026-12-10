@@ -52,7 +52,7 @@ export type FarmhandInstance = any
 const defaultFeatures = {}
 const defaultLocalforage = localforageLib.createInstance({
   name: 'farmhand',
-  description: 'Persisted game data for Farmhand',
+  description: 'Persisted game data',
 })
 const defaultMatch = { path: '', params: {} }
 

@@ -349,6 +349,6 @@ describe('Navigation', () => {
     renderWithContext()
 
     expect(document.querySelector('.Navigation')).toBeInTheDocument()
-    expect(screen.getByText('Farmhand')).toBeInTheDocument()
+    expect(screen.getByText('FARMNAME')).toBeInTheDocument()
   })
 })

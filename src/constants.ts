@@ -174,7 +174,7 @@ export const STAGE_TITLE_MAP = {
   [stageFocusType.COW_PEN]: 'Cows',
   [stageFocusType.WORKSHOP]: 'Workshop',
   [stageFocusType.CELLAR]: 'Cellar',
-  [stageFocusType.FARMHAND_SHUFFLE]: 'Farmhand Shuffle',
+  [stageFocusType.FARMHAND_SHUFFLE]: 'Shuffle',
 }
 
 export const DAILY_FINANCIAL_HISTORY_RECORD_LENGTH = 7
