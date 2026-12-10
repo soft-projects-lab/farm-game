@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter as Router, Route } from 'react-router-dom'
 
 import Farmhand from './components/Farmhand/index.js'
+import { GameViewport, SiteBar } from './components/SiteBar/index.js'
 import { features } from './config.js'
 
 const FarmhandRoute = (props: any) => <Farmhand {...{ ...props, features }} />
@@ -16,16 +17,21 @@ const FarmhandRoute = (props: any) => <Farmhand {...{ ...props, features }} />
 const root = createRoot(document.getElementById('root')!)
 
 root.render(
-  <Router
-    {...{
-      hashType: 'noslash',
-    }}
-  >
-    <Route
-      {...{
-        path: ['/online/:room', '/online', '/'],
-        component: FarmhandRoute,
-      }}
-    />
-  </Router>
+  <>
+    <SiteBar />
+    <GameViewport>
+      <Router
+        {...{
+          hashType: 'noslash',
+        }}
+      >
+        <Route
+          {...{
+            path: ['/online/:room', '/online', '/'],
+            component: FarmhandRoute,
+          }}
+        />
+      </Router>
+    </GameViewport>
+  </>
 )

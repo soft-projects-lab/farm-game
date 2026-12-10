@@ -19,6 +19,7 @@
     "e2e": "npm run build:api && cd e2e && npx playwright test",
     "e2e:create": "npx playwright codegen localhost:3000?seed=0.5",
     "electron": "wait-on tcp:3000 && electron .",
+    "recolor-ui": "vite-node scripts/recolor-ui.ts",
     "print:crops": "vite-node src/scripts/generate-crop-table.ts",
     "lint": "eslint src --max-warnings=0",
     "prettier": "prettier '{src,e2e}/**/*.{js,ts,tsx}' --write",
