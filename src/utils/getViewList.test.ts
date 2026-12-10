@@ -74,7 +74,8 @@ describe('getViewList', () => {
     ).toEqual([HOME, SHOP, FIELD, WORKSHOP, CELLAR])
   })
 
-  test('includes Farmhand Shuffle only when isFarmhandShuffleUnlocked is true', () => {
+  // Shuffle is switched off on our site (src/site-config.ts).
+  test('never includes Farmhand Shuffle while shuffle is disabled', () => {
     expect(
       getViewList({
         isFarmhandShuffleUnlocked: true,
@@ -83,7 +84,7 @@ describe('getViewList', () => {
         purchasedCowPen: 0,
         showHomeScreen: true,
       })
-    ).toEqual([HOME, SHOP, FIELD, WORKSHOP, FARMHAND_SHUFFLE])
+    ).not.toContain(FARMHAND_SHUFFLE)
   })
 
   test('includes every optional view in the correct order when all are unlocked', () => {
@@ -95,15 +96,6 @@ describe('getViewList', () => {
         purchasedCowPen: 1,
         showHomeScreen: true,
       })
-    ).toEqual([
-      HOME,
-      SHOP,
-      FIELD,
-      FOREST,
-      COW_PEN,
-      WORKSHOP,
-      CELLAR,
-      FARMHAND_SHUFFLE,
-    ])
+    ).toEqual([HOME, SHOP, FIELD, FOREST, COW_PEN, WORKSHOP, CELLAR])
   })
 })

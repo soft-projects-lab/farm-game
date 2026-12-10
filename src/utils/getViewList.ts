@@ -1,5 +1,6 @@
 import { STANDARD_VIEW_LIST } from '../constants.js'
 import { stageFocusType } from '../enums.js'
+import { siteConfig } from '../site-config.js'
 
 /**
  * The ordered list of views available for a given state, mirroring what's
@@ -23,14 +24,8 @@ export const getViewList = ({
   purchasedCowPen: number
   showHomeScreen: boolean
 }): stageFocusType[] => {
-  const {
-    CELLAR,
-    COW_PEN,
-    HOME,
-    WORKSHOP,
-    FOREST,
-    FARMHAND_SHUFFLE,
-  } = stageFocusType
+  const { CELLAR, COW_PEN, HOME, WORKSHOP, FOREST, FARMHAND_SHUFFLE } =
+    stageFocusType
   const list: stageFocusType[] = [...STANDARD_VIEW_LIST]
 
   if (showHomeScreen) {
@@ -51,7 +46,7 @@ export const getViewList = ({
     list.push(CELLAR)
   }
 
-  if (isFarmhandShuffleUnlocked) {
+  if (siteConfig.shuffleEnabled && isFarmhandShuffleUnlocked) {
     list.push(FARMHAND_SHUFFLE)
   }
 

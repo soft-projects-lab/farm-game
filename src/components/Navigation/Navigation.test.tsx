@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 
 import { dialogView, stageFocusType } from '../../enums.js'
+import { siteConfig } from '../../site-config.js'
 import { noop } from '../../utils/noop.js'
 import FarmhandContext, {
   createContextData,
@@ -312,15 +313,19 @@ describe('Navigation', () => {
     }
   })
 
-  test('displays online status when chat is available', () => {
-    renderWithContext({
-      isChatAvailable: true,
-      isOnline: true,
-      activePlayers: 5,
-    })
+  // Online play is switched off on our site (src/site-config.ts).
+  ;(siteConfig.onlineEnabled ? test : test.skip)(
+    'displays online status when chat is available',
+    () => {
+      renderWithContext({
+        isChatAvailable: true,
+        isOnline: true,
+        activePlayers: 5,
+      })
 
-    expect(screen.getByText(/Play online/)).toBeInTheDocument()
-  })
+      expect(screen.getByText(/Play online/)).toBeInTheDocument()
+    }
+  )
 
   test('handles dialog view opening', async () => {
     const user = userEvent.setup()

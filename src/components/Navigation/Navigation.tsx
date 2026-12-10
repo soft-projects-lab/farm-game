@@ -29,6 +29,7 @@ import {
 import { MAX_ROOM_NAME_LENGTH } from '../../common/constants.js'
 import { DEFAULT_ROOM, STAGE_TITLE_MAP } from '../../constants.js'
 import { dialogView } from '../../enums.js'
+import { siteConfig } from '../../site-config.js'
 import { integerString } from '../../utils/integerString.js'
 import FarmhandContext from '../Farmhand/Farmhand.context.js'
 
@@ -373,18 +374,20 @@ export const Navigation = ({
       </p>
       <FarmNameDisplay {...{ farmName, handleFarmNameUpdate }} />
       <DayAndProgressContainer />
-      <OnlineControls
-        {...{
-          activePlayers,
-          handleActivePlayerButtonClick,
-          handleChatRoomOpenStateChange,
-          handleOnlineToggleChange,
-          handleRoomChange,
-          isChatAvailable,
-          isOnline,
-          room,
-        }}
-      />
+      {siteConfig.onlineEnabled && (
+        <OnlineControls
+          {...{
+            activePlayers,
+            handleActivePlayerButtonClick,
+            handleChatRoomOpenStateChange,
+            handleOnlineToggleChange,
+            handleRoomChange,
+            isChatAvailable,
+            isOnline,
+            room,
+          }}
+        />
+      )}
 
       <Select
         variant="standard"
