@@ -48,6 +48,8 @@ import { reduceByPersistedKeys } from '../../utils/reduceByPersistedKeys.js'
 import { sleep } from '../../utils/sleep.js'
 import { transformStateDataForImport } from '../../utils/transformStateDataForImport.js'
 
+import { sitePlayer } from '../../site-player.js'
+
 import { BoundHandlers } from './Farmhand.context.js'
 import { FarmhandProps } from './FarmhandReducers.js'
 import { FarmhandService } from './FarmhandService.js'
@@ -90,7 +92,7 @@ export const useFarmhand = (props: FarmhandProps) => {
       cropsHarvested: {},
       dayCount: 0,
       experience: 0,
-      farmName: 'Unnamed',
+      farmName: sitePlayer.nickname ?? 'Unnamed',
       farmhandShuffle: {
         isMatchInProgress: false,
         wager: 0,

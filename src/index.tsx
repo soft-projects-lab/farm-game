@@ -11,27 +11,37 @@ import { HashRouter as Router, Route } from 'react-router-dom'
 import Farmhand from './components/Farmhand/index.js'
 import { GameViewport, SiteBar } from './components/SiteBar/index.js'
 import { features } from './config.js'
+import { siteConfig } from './site-config.js'
+import { loadSitePlayer } from './site-player.js'
 
 const FarmhandRoute = (props: any) => <Farmhand {...{ ...props, features }} />
 
 const root = createRoot(document.getElementById('root')!)
 
-root.render(
-  <>
-    <SiteBar />
-    <GameViewport>
-      <Router
-        {...{
-          hashType: 'noslash',
-        }}
-      >
-        <Route
+const start = async () => {
+  // Needs the nickname (farm name, site bar) before the first render;
+  // a logged-out visitor is sent to the login page here.
+  if (siteConfig.cloudSaves) await loadSitePlayer()
+
+  root.render(
+    <>
+      <SiteBar />
+      <GameViewport>
+        <Router
           {...{
-            path: ['/online/:room', '/online', '/'],
-            component: FarmhandRoute,
+            hashType: 'noslash',
           }}
-        />
-      </Router>
-    </GameViewport>
-  </>
-)
+        >
+          <Route
+            {...{
+              path: ['/online/:room', '/online', '/'],
+              component: FarmhandRoute,
+            }}
+          />
+        </Router>
+      </GameViewport>
+    </>
+  )
+}
+
+void start()

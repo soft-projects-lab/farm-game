@@ -38,6 +38,9 @@ import NotificationSystem, {
 import Stage from '../Stage/index.js'
 import UpdateNotifier from '../UpdateNotifier/index.js'
 
+import { cloudStorage } from '../../cloud-storage.js'
+import { siteConfig } from '../../site-config.js'
+
 import FarmhandContext from './Farmhand.context.js'
 import { FarmhandProps } from './FarmhandReducers.js'
 import { useFarmhand } from './useFarmhand.js'
@@ -50,10 +53,15 @@ export type FarmhandInstance = any
 // Module-level (rather than inline default parameter values) so each default
 // keeps a stable identity across renders, as the defaultProps they replace did.
 const defaultFeatures = {}
-const defaultLocalforage = localforageLib.createInstance({
-  name: 'farmhand',
-  description: 'Persisted game data',
-})
+// On our site the farm lives on the server; plain builds keep localforage.
+const defaultLocalforage = siteConfig.cloudSaves
+  ? (cloudStorage as unknown as ReturnType<
+      typeof localforageLib.createInstance
+    >)
+  : localforageLib.createInstance({
+      name: 'farmhand',
+      description: 'Persisted game data',
+    })
 const defaultMatch = { path: '', params: {} }
 
 const Farmhand = ({
