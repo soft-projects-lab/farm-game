@@ -5,7 +5,7 @@ import classNames from 'classnames'
 
 import { items as itemImages, pixel } from '../../img/index.js'
 import { spriteShadowSx, squareImgSx } from '../../styles/sx.js'
-import { breakpoints } from '../../styles/tokens.js'
+import { breakpoints, colors } from '../../styles/tokens.js'
 import { integerString } from '../../utils/integerString.js'
 import { sortItems } from '../../utils/sortItems.js'
 import { Div, Img, P } from '../Elements/index.js'
@@ -55,11 +55,11 @@ export const ItemList = ({
             minWidth: '3.5em',
             margin: '0 0.25em',
             '&.MuiButton-containedPrimary': {
-              backgroundColor: '#ffb913',
-              '&:hover': { backgroundColor: '#e5a000' },
+              backgroundColor: colors.twilight.cta,
+              '&:hover': { backgroundColor: '#e8623f' },
             },
             '&.MuiButton-textPrimary:hover': {
-              backgroundColor: '#fff7e4',
+              backgroundColor: colors.twilight.stripe,
             },
           }}
         >

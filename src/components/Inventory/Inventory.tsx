@@ -10,6 +10,7 @@ import { ExpandMoreIcon } from '../PixelIcon/index.js'
 import FarmhandContext, { ContextData } from '../Farmhand/Farmhand.context.js'
 import Item from '../Item/index.js'
 import { itemsMap } from '../../data/maps.js'
+import { colors } from '../../styles/tokens.js'
 import { sortItems } from '../../utils/sortItems.js'
 import SearchBar from '../SearchBar/index.js'
 import { Div } from '../Elements/index.js'
@@ -155,9 +156,9 @@ const Inventory = ({
               sx={{
                 marginBottom: '20px',
                 padding: '10px',
-                border: '1px solid #ccc',
+                border: `1px solid ${colors.twilight.outline}`,
                 borderRadius: '5px',
-                backgroundColor: '#f7f7f7',
+                backgroundColor: colors.twilight.card,
                 '& h4': {
                   marginBottom: '10px',
                   fontSize: '16px',

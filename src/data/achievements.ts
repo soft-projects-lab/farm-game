@@ -11,6 +11,7 @@ import { memoize } from '../utils/memoize.js'
 import { findInField } from '../utils/findInField.js'
 import { addExperience } from '../game-logic/reducers/index.js'
 import { cropLifeStage, standardCowColors } from '../enums.js'
+import { siteConfig } from '../site-config.js'
 import {
   COW_FEED_ITEM_ID,
   EXPERIENCE_VALUES,
@@ -161,7 +162,7 @@ const achievements: farmhand.achievement[] = [
   ((reward = 150) => ({
     id: 'play-during-october',
     name: 'Halloween Harvest',
-    description: 'Play Farmhand in October and get the gift of the season.',
+    description: `Play ${siteConfig.brandName} in October and get the gift of the season.`,
     rewardDescription: `${reward} units of ${itemsMap['jackolantern'].name}`,
     condition: () => isOctober(),
     reward: state =>
@@ -453,7 +454,7 @@ const achievements: farmhand.achievement[] = [
   ((reward = 100) => ({
     id: 'farmhand-shuffle-first-match',
     name: 'Shuffle Up and Deal',
-    description: 'Play your first match of Farmhand Shuffle.',
+    description: 'Play your first match of Shuffle.',
     rewardDescription: dollarString(reward),
     // Keyed off totalMatchesPlayed (incremented on every settled match -
     // win, loss, or draw) rather than totalWins + totalLosses, so a
@@ -465,9 +466,7 @@ const achievements: farmhand.achievement[] = [
   ((goal = 3, reward = 150) => ({
     id: 'farmhand-shuffle-win-streak-1',
     name: 'Hot Streak',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    description: `Win ${integerString(goal)} Shuffle matches in a row.`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,
@@ -479,9 +478,7 @@ const achievements: farmhand.achievement[] = [
   ((goal = 5, reward = 300) => ({
     id: 'farmhand-shuffle-win-streak-2',
     name: 'On a Roll',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    description: `Win ${integerString(goal)} Shuffle matches in a row.`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,
@@ -493,9 +490,7 @@ const achievements: farmhand.achievement[] = [
   ((goal = 10, reward = 750) => ({
     id: 'farmhand-shuffle-win-streak-3',
     name: 'Unstoppable',
-    description: `Win ${integerString(
-      goal
-    )} Farmhand Shuffle matches in a row.`,
+    description: `Win ${integerString(goal)} Shuffle matches in a row.`,
     rewardDescription: dollarString(reward),
     ...progressAchievement(
       goal,

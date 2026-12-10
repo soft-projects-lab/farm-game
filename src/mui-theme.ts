@@ -148,7 +148,15 @@ const globalStyleOverrides = {
 
 export default createTheme({
   palette: {
-    mode: 'light',
+    mode: 'dark',
+    primary: { main: colors.twilight.cta },
+    secondary: { main: colors.twilight.gold },
+    info: { main: colors.twilight.crystal },
+    background: {
+      default: colors.twilight.page,
+      paper: colors.twilight.card,
+    },
+    text: { primary: colors.twilight.text, secondary: '#b9b0e6' },
   },
   // Pixel art has no anti-aliased curves. Corners are notched by the 9-slice
   // frames instead.
@@ -189,7 +197,7 @@ export default createTheme({
       styleOverrides: {
         root: {
           ...pixelFrameSx({ outline: colors.cardOutline }),
-          backgroundColor: '#ffeec6',
+          backgroundColor: colors.twilight.card,
           boxShadow: pixelBevel(),
         },
         indicator: {
@@ -240,7 +248,7 @@ export default createTheme({
     },
     MuiTableCell: {
       styleOverrides: {
-        root: { borderColor: '#e9c777' },
+        root: { borderColor: colors.twilight.stripe },
       },
     },
     MuiButtonBase: {
@@ -300,7 +308,7 @@ export default createTheme({
     },
     MuiPaper: {
       styleOverrides: {
-        rounded: { backgroundColor: '#fff7e7' },
+        rounded: { backgroundColor: colors.twilight.card },
       },
     },
     MuiPopover: {
@@ -368,7 +376,7 @@ export default createTheme({
       styleOverrides: {
         tooltip: {
           ...pixelFrameSx({ outline: colors.neutralOutline }),
-          backgroundColor: 'rgba(60, 50, 40, 0.94)',
+          backgroundColor: 'rgba(18, 14, 42, 0.94)',
           boxShadow: pixelBevel({
             highlight: 'rgba(255, 255, 255, 0.15)',
             lowlight: 'rgba(0, 0, 0, 0.25)',

@@ -368,7 +368,7 @@ export const Navigation = ({
         },
       }}
     >
-      <h1>Farmhand</h1>
+      <h1>{siteConfig.brandName}</h1>
       <p className="version">
         v{import.meta.env?.VITE_FARMHAND_PACKAGE_VERSION}
       </p>

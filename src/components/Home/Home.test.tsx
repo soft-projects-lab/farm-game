@@ -26,8 +26,23 @@ describe('<Home />', () => {
     )
   })
 
+  test('uses our brand and links to no upstream community sites', () => {
+    const home = document.querySelector('.Home') as HTMLElement
+    // The licence credit is the one allowed mention of the original game.
+    const text = (home.textContent ?? '').replace(
+      /based on the open source game Farmhand/,
+      ''
+    )
+
+    expect(text).not.toMatch(/farmhand/i)
+    expect(home.textContent).toMatch(/FARMNAME/)
+    expect(home.innerHTML).not.toMatch(
+      /farmhand\.life|discord\.gg|zazzle|store\.steampowered|reddit\.com|instagram\.com/
+    )
+  })
+
   test('rendered welcome message', () => {
-    expect(screen.getByText('Welcome!')).toBeInTheDocument()
+    expect(screen.getByText('Welcome to FARMNAME!')).toBeInTheDocument()
   })
 
   describe('go to shop', () => {

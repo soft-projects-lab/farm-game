@@ -2,8 +2,10 @@
  * @type {Partial<import('vite-plugin-pwa').ManifestOptions>}
  */
 export const manifest = {
-  short_name: 'Farmhand',
-  name: 'Farmhand',
+  short_name: 'FARMNAME',
+  name: 'FARMNAME',
+  background_color: '#3b3170',
+  theme_color: '#2b2350',
   icons: [
     {
       src: 'favicon.ico',
@@ -29,6 +31,4 @@ export const manifest = {
   ],
   start_url: './index.html',
   display: 'standalone',
-  theme_color: '#ffe3a1',
-  background_color: '#ffffff',
 }
