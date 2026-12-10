@@ -6,19 +6,17 @@
 // custom theme augmentation would make them `undefined` in that context.
 
 export const colors = {
-  itemBackground: '#f7b459',
+  itemBackground: '#5a4ea0',
   heart: '#ff4040',
   error: '#ce0000',
   success: '#2e7d32',
-  cardBackground: '#ffe3a1',
-  cardOutline: '#8a5c00',
-  dialogOutline: '#1f4f78',
-  neutralOutline: '#2b2118',
+  cardBackground: '#4a3f8a',
+  cardOutline: '#120e2a',
+  dialogOutline: '#120e2a',
+  neutralOutline: '#120e2a',
   disabledOutline: 'rgba(0, 0, 0, 0.26)',
-  // Matches the legacy Sass `color.adjust($card-background, $lightness: -10%)`
-  // for cards nested inside other cards. MUI's `darken()` helper uses a
-  // different (multiplicative) algorithm and produces a visibly duller color.
-  cardBackgroundNested: '#ffd46e',
+  // Cards nested inside other cards use the darker page colour.
+  cardBackgroundNested: '#3b3170',
   cow: {
     blue: '#8ff0f9',
     brown: '#b45f28',
@@ -27,6 +25,19 @@ export const colors = {
     purple: '#d884f2',
     white: '#ffffff',
     yellow: '#fff931',
+  },
+  // Our site's "Twilight" palette. The UI colours above are derived from it.
+  twilight: {
+    header: '#2b2350',
+    page: '#3b3170',
+    stripe: '#362d68',
+    card: '#4a3f8a',
+    outline: '#120e2a',
+    text: '#e9e4ff',
+    gold: '#ffd86b',
+    magenta: '#c2408a',
+    cta: '#ff7a59',
+    crystal: '#7ef0ff',
   },
 } as const
 

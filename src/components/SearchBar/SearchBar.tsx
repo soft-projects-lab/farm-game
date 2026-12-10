@@ -33,7 +33,7 @@ const SearchBar = ({
         justifyContent: 'center',
         alignItems: 'center',
         ...pixelFrameSx({ outline: colors.cardOutline, shadow: true }),
-        backgroundColor: '#fff',
+        backgroundColor: colors.twilight.card,
         boxShadow: pixelBevel({ highlight: 'rgba(0, 0, 0, 0.06)' }),
         '& .MuiOutlinedInput-root': {
           width: '100%',
@@ -41,22 +41,22 @@ const SearchBar = ({
           backgroundColor: 'transparent',
           transition: 'all 0.3s ease',
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#ffd24d',
+            borderColor: colors.twilight.gold,
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: '#ffb913',
+            borderColor: colors.twilight.cta,
           },
           '& .MuiOutlinedInput-notchedOutline': {
             transition: 'border-color 0.3s ease',
           },
           '& input': {
-            color: '#333',
-            caretColor: '#333',
+            color: colors.twilight.text,
+            caretColor: colors.twilight.text,
             transition: 'background-color 0.3s ease',
-            '&:focus': { backgroundColor: '#fff' },
+            '&:focus': { backgroundColor: colors.twilight.stripe },
           },
           '& input::placeholder': {
-            color: '#999',
+            color: '#b9b0e6',
             transition: 'color 0.3s ease',
           },
         },
