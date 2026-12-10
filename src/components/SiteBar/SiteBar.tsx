@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { siteConfig } from '../../site-config.js'
+import { sitePlayer } from '../../site-player.js'
 import { colors, fonts } from '../../styles/tokens.js'
 
 // Height in CSS pixels, including the bottom border. The game is laid out
@@ -35,7 +36,14 @@ export const SiteBar = () => (
     >
       ← Home
     </a>
-    <span>{siteConfig.brandName}</span>
+    <span>
+      {sitePlayer.nickname && (
+        <span style={{ color: colors.twilight.text, marginRight: 16 }}>
+          {sitePlayer.nickname}
+        </span>
+      )}
+      {siteConfig.brandName}
+    </span>
   </div>
 )
 

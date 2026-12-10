@@ -1,6 +1,8 @@
 import React from 'react'
 import { render, screen } from '@testing-library/react'
 
+import { sitePlayer } from '../../site-player.js'
+
 import { SiteBar } from './SiteBar.js'
 
 describe('<SiteBar />', () => {
@@ -12,5 +14,13 @@ describe('<SiteBar />', () => {
       '/'
     )
     expect(screen.getByTestId('site-bar')).toHaveTextContent('FARMNAME')
+  })
+
+  test('shows the player nickname when logged in', () => {
+    sitePlayer.nickname = 'Ann'
+    render(<SiteBar />)
+
+    expect(screen.getByTestId('site-bar')).toHaveTextContent('Ann')
+    sitePlayer.nickname = null
   })
 })
