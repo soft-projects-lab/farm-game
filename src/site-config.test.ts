@@ -10,4 +10,8 @@ describe('siteConfig', () => {
     expect(siteConfig.onlineEnabled).toBe(false)
     expect(siteConfig.shuffleEnabled).toBe(false)
   })
+
+  test('cloud saves are off unless VITE_CLOUD_SAVES is "true"', () => {
+    expect(siteConfig.cloudSaves).toBe(false)
+  })
 })

@@ -8,4 +8,8 @@ export const siteConfig = {
   onlineEnabled: false,
   // Farmhand Shuffle is a wager card game; not offered on our site.
   shuffleEnabled: false,
+  // On our site the farm is saved on the server (see cloud-storage.ts).
+  // Off in plain `npm start` and unit tests, so the game also runs alone.
+  cloudSaves:
+    (import.meta.env?.VITE_CLOUD_SAVES as string | undefined) === 'true',
 }
