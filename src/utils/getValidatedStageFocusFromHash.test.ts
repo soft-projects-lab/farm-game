@@ -70,7 +70,8 @@ describe('getValidatedStageFocusFromHash', () => {
     expect(getValidatedStageFocusFromHash(defaultState)).toBeUndefined()
   })
 
-  test('returns FARMHAND_SHUFFLE once its unlock requirement (level 19) is met', () => {
+  // Shuffle is switched off on our site (src/site-config.ts).
+  test('rejects FARMHAND_SHUFFLE even once its unlock level (19) is met', () => {
     window.history.replaceState(
       {},
       '',
@@ -79,7 +80,7 @@ describe('getValidatedStageFocusFromHash', () => {
 
     expect(
       getValidatedStageFocusFromHash({ ...defaultState, experience: 32_400 })
-    ).toEqual(FARMHAND_SHUFFLE)
+    ).toBeUndefined()
   })
 
   test('returns HOME when showHomeScreen is true, matching the default view list', () => {

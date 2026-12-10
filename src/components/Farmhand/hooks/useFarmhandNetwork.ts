@@ -4,6 +4,7 @@ import throttle from 'lodash.throttle'
 import { useCallback, useEffect } from 'react'
 
 import { endpoints, relayUrls, rtcConfig } from '../../../config.js'
+import { siteConfig } from '../../../site-config.js'
 import {
   COW_TRADE_TIMEOUT,
   HEARTBEAT_INTERVAL_PERIOD,
@@ -238,7 +239,7 @@ export const useFarmhandNetwork = (
     if (!stateHasBooted || !prevState) return
 
     const decodedRoom = decodeURIComponent(newRoom)
-    const newIsOnline = path.startsWith('/online')
+    const newIsOnline = siteConfig.onlineEnabled && path.startsWith('/online')
 
     // A redirect that was just requested (e.g. by toggling online/offline)
     // hasn't been picked up by the router yet, so `path` still reflects the
